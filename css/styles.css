@@ -363,6 +363,12 @@ h3.inline {
     padding: 0 3px 0 0;
 }
 
+div.inline {
+    display: inline;
+    margin: 0;
+    padding: 0 3px 0 0;
+}
+
 h4{
     display: inline;
     font-size: 14px;

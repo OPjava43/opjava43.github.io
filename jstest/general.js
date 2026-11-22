@@ -175,7 +175,7 @@ function render() {
                         .filter(child => group !== sectionEl || !child.closest('[data-group]'))
                         .map(child => {
 
-                            if (child.closest('hidden')) return;
+                            if (child.closest('.hidden')) return;
                             if (child?.dataset.display === 'false') return;
                             
                             let value = "";
@@ -219,7 +219,7 @@ function render() {
                         value = grouptext.replace(/{{}}/g, value)
                     }
 
-                    if (groupname){
+                    if (groupname && value){
                         value = "\n_" + groupname.trim() + "_: " + value;
                     }
 
@@ -269,7 +269,8 @@ function fmt(text, format) {
     return fmttext
         .replace(/\n/g, '<br>')
         .replace(/_([^_]+)_/g, '<u>$1</u>')
-        .replace('.,', '.');
+        .replace('.,', '.')
+        .replace(', ;','');
 }
 
 // Function to trigger macros

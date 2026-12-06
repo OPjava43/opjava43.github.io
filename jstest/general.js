@@ -69,6 +69,19 @@ function togglegroup(btn, group) {
     btnClick(btn);
 }
 
+function togglesection(btn, sectionEl) {
+    const section = sectionEl.dataset.section;
+    if(sectionEl.dataset.toggle === "true"){
+        const currentlyPressed = document.querySelector(
+            `[data-section="${section}"] button.pressed`
+        );
+        if (currentlyPressed && currentlyPressed !== btn) {
+            btnClick(currentlyPressed)
+        }
+    }
+    btnClick(btn)
+}
+
 function timeNow(btn) {
     const section = getSection(btn);
     const textarea =  document.querySelector(
@@ -301,6 +314,8 @@ function triggerMacro(keys, macroBtn) {
                             timeNow(match);
                         } else if (match.closest('[data-group]')?.dataset.group) {
                             togglegroup(match, match.closest('[data-group]')?.dataset.group);
+                        } else if (match.closest('[data-section]')?.dataset.toggle === 'true') {
+                            togglesection(match, match.closest('[data-section]'));
                         } else {
                             btnClick(match);
                         }
@@ -365,6 +380,8 @@ document.addEventListener('click', e => {
         timeNow(btn);
     } else if (btn.closest('[data-group]')?.dataset.group) {
         togglegroup(btn, btn.closest('[data-group]')?.dataset.group);
+    } else if (btn.closest('[data-section]')?.dataset.toggle === 'true') {
+        togglesection(btn, btn.closest('[data-section]'));
     } else {
         btnClick(btn);
     }

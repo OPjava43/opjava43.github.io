@@ -330,6 +330,21 @@ input[type="checkbox"]:checked::after {
     left: 1px;
 }
 
+input[type="time"] {
+    padding: 2px 5px;
+    font-size: 12px;
+    border: 2px solid navy;
+    border-radius: 5px;
+    font-family: Arial, sans-serif;
+    color: navy;
+    cursor: pointer;
+}
+
+input[type="time"]:focus {
+    outline: none;
+    border-color: #0056b3;
+}
+
 input[type="datetime-local"] {
     padding: 2px 5px;
     font-size: 12px;

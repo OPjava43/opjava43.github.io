@@ -22,43 +22,70 @@
             <!-- Diagnosis Section -->
             <div data-section="diagnosis">
                 <h3>Diagnosis</h3>
-                <button data-text="sepsis">sepsis</button>
-                <button data-text="severe sepsis">severe sepsis</button>
-                <button data-text="septic shock">septic shock</button>
+                <button data-text="sepsis">Sepsis</button>
+                <button data-text="severe sepsis">Severe Sepsis</button>
+                <button data-text="septic shock">Septic Shock</button>
+                <textarea></textarea>
+            </div>
+
+            <!-- Source of Infection Section -->
+            <div data-section="source_of_infection">
+                <h3>Source of Infection</h3>
                 <textarea></textarea>
             </div>
 
             <!-- Initial Management Section -->
             <div data-section="initial_management">
                 <h3>Initial Management</h3>
-                <button data-text="patient's lactate level was measured">lactate</button>
-                <button data-text="blood cultures were ordered/collected">blood cx</button>
-                <button data-text="IV antibiotics were administered">antibiotics</button>
-                <button data-text="the patient was ordered for a 30 cc/kg bolus of IV fluids">30 cc/kg fluid ordered</button>
-                <button data-reveal="ibw,fluid">ideal body weight used</button>
-                <button data-reveal="fluid" data-text="fluid contraindication for volume overload">fluid contraindication</button>
-                <button data-text="patient received additional IV fluids by EMS prior to arrival">IVF by EMS</button>
-                <div id="ibw" class="hidden reveal-target">
-                    <h3 class = "inline">Ideal body weight used:</h3>
-                    <input data-key="weight" data-text="given the patients habitus, ideal body weight of {{input}} kg was used for fluid calculation"  type="number">
-                </div>
-                <textarea placeholder="Explain any variance in sepsis bundle and/or contraindication to 30 cc/kg fluid bolus here"></textarea>
+                <button data-text="patient's lactate level was measured">Lactate</button>
+                <button data-text="blood cultures were ordered/collected">Blood Cx</button>
+                <button data-text="IV antibiotics were administered">Antibiotics</button>
             </div>
 
-            <!-- Initial Management Section -->
-            <div data-section="fluid_adjustment" id="fluid" class="hidden reveal-target">
-                <h3 class = "inline">Adjusted amount of fluid given</h3>
-                <input type="number" data-unit=" mL">
+            <!-- Reason for Bcx delay Section -->
+            <div data-section="bcx_delay">
+                <h3>Reason for Bcx delay</h3>
+                <button data-text="Reason for blood cuture delay: patient's deteriorating condition caused concern for rapidly advancing infection, IV antibiotics were started without waiting for lab collection">Bcx before Abx</button>
+            </div>
+
+            <!-- Reason for Bcx delay Section -->
+            <div data-section="IVF_management" data-toggle="true">
+                <h3>IVF Management</h3>
+                <button data-text="30cc/kg bolus of IV fluids was ordered, will reassess volume status and perfusion after bolus and escalate to vasopressors as needed.">30ml/Kg</button>
+                <button data-text="30cc/kg bolus of IV fluids was ordered, ideal body weight used due to high BMI or obesity, will reassess volume status and perfusion after bolus and escalate to vasopressors as needed">30ml/Kg based on IBW</button>
+                <button data-reveal="fluid" data-display=false>&lt;30mL/Kg</button>
+                <button data-text="the patient was not volume or fluid responsive; I considered cardiac output (CO), cardiac index (CI), 
+                        stroke volume (SV), stroke volume index (SVI), and/or carotid flow time and felt an IVF bolus was not clinically appropriate, 
+                        will continue to reassess volume status and perfusion after antibiotics and other supportive measures and escalate to vasopressors as needed.">No IVF bolus given</button>
+                
+                <div data-group="fluid_adjustment" id="fluid" class="hidden reveal-target" data-text="due to a concern for volume overload {{}}" data-toggle="false">
+                    <h4>reason for reduced fluid volume:</h4>
+                    <br>
+                    <button>CHF</button>
+                    <button>HF with low EF</button>
+                    <button>ESRD on HD</button>
+                    <button>Risk of Pulmonary edema</button>
+                    <br>
+                    <h4 class = "inline">fluid volume:</h4>
+                    <input data-text="a lesser fluid volume of {{input}} mL crystalloid is ordered instead of 30 mL/kg, will reassess volume status and perfusion after bolus and escalate to vasopressors as needed."  type="number">
+                </div>
+
             </div>
             
             <!-- Reassessment Section -->
             <div data-section="reassessment">
-                <h3>Reassessment</h3>
-                <button data-text="a repeat lactate was measured for the patient to assess response to resuscitation">repeat lactate</button>
-                <button data-text="blood pressure improved following initial resuscitation">improved BP</button>
-                <button data-text="patient demonstrated improved perfusion on reassessment">improved capillary refill</button>
-                <button data-text="patient was initiated on IV vasopressors due to persistent hypotension">pressors</button>
-                <textarea></textarea>
+                <h3>Reassessment</h3> 
+                <input type="time" data-pretext="at ">
+                <br>
+                <button data-text="a repeat lactate was measured to assess response to resuscitation">Repeat lactate</button>
+                <button data-text="blood pressure improved following initial resuscitation">Improved BP</button>
+                <button data-text="patient demonstrated improved perfusion on reassessment">Improved capillary refill</button>
+                <button data-text="sepsis re-evaluation performed following IVF administration">Sepsis re-evaluation</button>
+                <button data-text="cardiac POCUS performed to assess for volume/tissue perfusion">POCUS performed</button>
+                <button data-text="fluid challenge performed">Fluid challenge</button>
+                <button data-text="leg raise performed">Leg Raise</button>
+                <button data-text="the patient was well perfused">Well perfused</button>
+                <button data-text="patient was initiated on IV vasopressors due to persistent hypotension">Pressors</button>
             </div>
         </div>
 

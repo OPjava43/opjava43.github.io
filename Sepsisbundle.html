@@ -45,7 +45,7 @@
             <!-- Reason for Bcx delay Section -->
             <div data-section="bcx_delay">
                 <h3>Reason for Bcx delay</h3>
-                <button data-text="Reason for blood cuture delay: patient's deteriorating condition caused concern for rapidly advancing infection, IV antibiotics were started without waiting for lab collection">Bcx before Abx</button>
+                <button data-text="Reason for blood culture delay: patient's deteriorating condition caused concern for rapidly advancing infection, IV antibiotics were started without waiting for lab collection">Bcx before Abx</button>
             </div>
 
             <!-- Reason for Bcx delay Section -->
@@ -56,18 +56,28 @@
                 <button data-reveal="fluid" data-display=false>&lt;30mL/Kg</button>
                 <button data-text="the patient was not volume or fluid responsive; I considered cardiac output (CO), cardiac index (CI), stroke volume (SV), stroke volume index (SVI), and/or carotid flow time and felt an IVF bolus was not clinically appropriate, will continue to reassess volume status and perfusion after antibiotics and other supportive measures and escalate to vasopressors as needed.">No IVF bolus given</button>
                 
-                <div data-group="fluid_adjustment" id="fluid" class="hidden reveal-target" data-text="due to a concern for volume overload {{}}" data-toggle="false">
+                <div data-group="fluid_adjustment" id="fluid" class="hidden reveal-target" data-text="due to a concern for volume overload, {{}}" data-toggle="false">
                     <h4>reason for reduced fluid volume:</h4>
                     <br>
                     <button>CHF</button>
                     <button>HF with low EF</button>
                     <button>ESRD on HD</button>
-                    <button>Risk of Pulmonary edema</button>
+                    <button>risk of pulmonary edema</button>
                     <br>
                     <h4 class = "inline">fluid volume:</h4>
                     <input data-text="a lesser fluid volume of {{input}} mL crystalloid is ordered instead of 30 mL/kg, will reassess volume status and perfusion after bolus and escalate to vasopressors as needed."  type="number">
                 </div>
 
+            </div>
+
+            <!-- IVF by EMS -->
+            <div data-section="IVFbyEMS">
+                <h3>IVF by EMS</h3> 
+                <button data-reveal="EMSVol" data-display=false>IVF by EMS</button>
+                <div data-group="emsVolume" id="EMSVol" class="hidden reveal-target" data-text="patient recieved aditional {{}} IV fluids by EMS prior to arrival" data-toggle="false">
+                    <h4 class = "inline">EMS volume:</h4>
+                    <input data-unit="mL" type="number">
+                </div>
             </div>
             
             <!-- Reassessment Section -->

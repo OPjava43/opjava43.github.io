@@ -283,7 +283,7 @@ function fmt(text, format) {
         .replace(/\n/g, '<br>')
         .replace(/_([^_]+)_/g, '<u>$1</u>')
         .replace('.,', '.')
-        .replace(', ;','');
+        .replace(', ;',';');
 }
 
 // Function to trigger macros
